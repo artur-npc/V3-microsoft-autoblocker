@@ -1,0 +1,90 @@
+ <!DOCTYPE html>                                                                                                                        
+  <html lang="en">                                                                                                                       
+  <head>                                                                                                                                 
+    <meta charset="UTF-8">
+    <title>UET + CMP Test</title>                                                                                       
+                  
+    <!-- uetq interceptor — must be first to catch all signals -->
+    <script>
+      window.uetq = window.uetq || [];
+      const _origPush = Array.prototype.push;
+      window.uetq.push = function(...args) {
+        console.log('[uetq]', Date.now() + 'ms', JSON.stringify(args));
+        return _origPush.apply(window.uetq, args);
+      };
+    </script>
+
+<script src="https://web.cmp.usercentrics-sandbox.eu/modules/autoblocker.js"></script>  
+<script id="usercentrics-cmp" src="https://web.cmp.usercentrics-sandbox.eu/ui/pr/1332/loader.js" data-settings-id="HTrWecvQcUoC94" data-sandbox="1" async></script>
+
+    <!-- Microsoft UET Tag -->
+    <script>
+      (function(w,d,t,r,u){
+        var f,n,i;
+        w[u]=w[u]||[],f=function(){
+          var o={ti:"5637647"};
+          o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")
+        },
+        n=d.createElement(t),n.src=r,n.async=1,
+        n.onload=n.onreadystatechange=function(){
+          var s=this.readyState;
+          s&&s!=="loaded"&&s!=="complete"||(f(),n.onreadystatechange=null)
+        },
+        i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)
+      })(window,document,"script","//bat.bing.com/bat.js","uetq");
+    </script>
+
+  </head>
+<body>
+  <h1>Autoblocker allowList (whitelist) test</h1>
+  <p>The script below should be blocked without consent. If its URL is added to <code>allowListAutoblockerURLs</code> in C&amp;D, it should run even when the user clicks “Deny all”.</p>
+
+  <p class="placeholder">Content below uses all <code>src</code> from autoblocker config nodes. With “Deny all” they should be blocked; with “Accept” or when URL is in allow list they load.</p>
+
+  <!-- Scripts (from nodes) -->
+  <h2>Twitter (script)</h2>
+  <script src="https://platform.twitter.com/widgets.js"></script>
+
+  <h2>HubSpot (script)</h2>
+  <script src="//js.hsforms.net/forms/v2.js"></script>
+
+  <!-- iframes (from nodes) -->
+  <h2>Vimeo</h2>
+  <iframe src="https://player.vimeo.com/video/744979938?h=e4e0289444&app_id=122963" width="426" height="240" allowfullscreen title="Vimeo"></iframe>
+
+  <h2>Airtable</h2>
+  <iframe src="https://airtable.com/embed/shr1JTAfJbR8eS3cc?backgroundColor=blue" width="100%" height="333" style="border:1px solid #ccc;"></iframe>
+
+  <h2>YouTube</h2>
+  <iframe src="https://www.youtube.com/embed/lUB_bo0SsRw?si=19m572U8UXKS5JF7" width="560" height="315" allowfullscreen title="YouTube"></iframe>
+
+  <h2>Spotify</h2>
+  <iframe id="spotify-embed" src="https://open.spotify.com/embed/show/5OTm5evU4sWv5BmZLz6Yt5?utm_source=generator" width="300" height="380" frameborder="0"></iframe>
+
+  <h2>Google Maps</h2>
+  <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d42550.78176913606!2d11.6391936!3d48.198451199999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sde!4v1627274483897!5m2!1sen!2sde" width="600" height="450" style="border:0;"></iframe>
+
+  <!-- Images (from nodes) -->
+  <h2>reCAPTCHA (img)</h2>
+  <img src="https://developers.google.com/static/recaptcha/images/newCaptchaAnchor.gif" alt="reCAPTCHA" width="560">
+
+  <h2>Picsum 866 (img)</h2>
+  <img src="https://fastly.picsum.photos/id/866/200/300.jpg?hmac=rcadCENKh4rD6MAp6V_ma-AyWv641M4iiOpe1RyFHeI" alt="Picsum 866" width="200" height="300">
+
+  <h2>Picsum 1079 (img)</h2>
+  <img src="https://fastly.picsum.photos/id/1079/200/300.jpg?hmac=2_Q-8QGaabS7GsZLCCM2JvTkNhZFjwv5K2wVnJ8CjKI" alt="Picsum 1079" width="200" height="300">
+
+  <!-- Video / Audio (from nodes) -->
+  <h2>Woolyss (video)</h2>
+  <video src="https://woolyss.com/f/avc-aac-nerdist-friends.mp4" controls width="400"></video>
+
+  <h2>Woolyss (audio)</h2>
+  <audio src="https://woolyss.com/f/audio-sample.mp3" controls></audio>
+
+  <p class="placeholder">
+    <strong>How to test:</strong><br>
+    1) Without allow list: click “Deny all” — the content above should be blocked.<br>
+    2) Add a node’s URL (or part of it) to <code>allowListAutoblockerURLs</code> in C&amp;D — that resource should load even on “Deny all”.
+  </p>
+</body>
+  </html>
